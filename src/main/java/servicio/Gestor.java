@@ -82,6 +82,7 @@ public class Gestor {
         maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);
         return stockDao.listarStockMaquina(maquinaId);
     }
+    
     // LÓGICA DE REPOSICIÓN
 
     /**

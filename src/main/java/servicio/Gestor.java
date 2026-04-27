@@ -17,11 +17,13 @@ public class Gestor {
 
     private final StockDao stockDao;
     private final MaquinaDao maquinaDao;
+    private final ProductoDao productoDao;
     private final HistorialDao historialDao;
 
-    public Gestor(StockDao stockDao, MaquinaDao maquinaDao, HistorialDao historialDao) {
+    public Gestor(StockDao stockDao, MaquinaDao maquinaDao, ProductoDao productoDao, HistorialDao historialDao) {
         this.stockDao = stockDao;
         this.maquinaDao = maquinaDao;
+        this.productoDao = productoDao;
         this.historialDao = historialDao;
     }
 
@@ -41,9 +43,8 @@ public class Gestor {
         productoDao.registrarProducto(producto);
     }
     
-    @Override
     public List<Producto> listarProductos() {
-        return lista;
+        return productoDao.listarProductos();
     }
     
     //---Stock---

@@ -14,6 +14,7 @@ public class SistemaExpendedoras {
         this.gestor = new Gestor(
             new StockDaoImpl(),
             new MaquinaDaoImpl(),
+            new ProductoDaoImpl(),
             new HistorialDaoImpl()
         );
     }

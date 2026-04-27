@@ -1,0 +1,9 @@
+import org.junit.jupiter.api.Test;
+
+class PruebaTest {
+
+    @Test
+    void testBasico() {
+        System.out.println("Todo funciona");
+    }
+}

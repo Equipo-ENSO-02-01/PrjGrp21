@@ -3,6 +3,7 @@ package dao;
 import java.util.Optional;
 
 import modelo.Maquina;
+import java.util.List;
 
 public interface MaquinaDao {
     /**
@@ -17,4 +18,11 @@ public interface MaquinaDao {
      * @return Un Optional que contiene la máquina encontrada, o vacío si no se encuentra ninguna máquina con el ID proporcionado.
      */
     Optional<Maquina> encontrarMaquinaPorID(int id);
+    
+    /**
+     * Lista todas las máquinas registradas en el sistema.
+     * @return Una lista de objetos Maquina. Si no hay máquinas registradas, devuelve una lista vacía.
+     */
+    List<Maquina> listarMaquinas();
+
 }

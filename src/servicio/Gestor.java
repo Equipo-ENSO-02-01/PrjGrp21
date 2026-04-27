@@ -50,6 +50,9 @@ public class Gestor {
 
         return (int) Math.round(totalUnidades / diasConVentas.size());
     }
+    public List<Maquina> listarMaquinas() {
+        return maquinaDao.listarMaquinas();
+    }
 
     /**
      * Calcula el número de días hasta el agotamiento predicho de un producto en una máquina a partir de su stock actual y su consumo diario promedio. Si el consumo es 0, devuelve Integer.MAX_VALUE.
@@ -99,4 +102,11 @@ public class Gestor {
         return resultado;
     }
 
+    
+    
+    @Override
+    public List<Producto> listarProductos() {
+        return lista;
+    }
+   
 }

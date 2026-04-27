@@ -34,4 +34,11 @@ public class SistemaExpendedoras {
     public boolean necesitaReposicion(Stock s) { return gestor.necesitaReposicion(s); }
     public LocalDate fechaLimiteReposicion(Stock s) { return gestor.fechaLimiteReposicion(s); }
     public List<Stock> detectarReposicion(int maquinaId) { return gestor.detectarReposicion(maquinaId); }
+    // Máquinas
+    public void registrarMaquina(Maquina m) { gestor.registrarMaquina(m); }
+    public List<Maquina> listarMaquinas() { return gestor.listarMaquinas(); }
+
+    // Productos
+    public void registrarProducto(Producto p) { gestor.registrarProducto(p); }
+    public List<Producto> listarProductos() { return gestor.listarProductos(); }
 }

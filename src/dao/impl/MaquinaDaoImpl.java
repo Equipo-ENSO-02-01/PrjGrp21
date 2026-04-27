@@ -24,4 +24,9 @@ public class MaquinaDaoImpl implements MaquinaDao {
     public void registrarMaquina(Maquina maquina) {
         lista.add(maquina);
     }
+    
+    @Override
+    public List<Maquina> listarMaquinas() {
+        return lista;
+    }
 }

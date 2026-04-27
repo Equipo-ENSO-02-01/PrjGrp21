@@ -19,10 +19,20 @@ public class Gestor {
     public void registrarMaquina(Maquina maquina) {
         maquinaDao.registrarMaquina(maquina);
     }
+    public List<Maquina> listarMaquinas() {
+        return maquinaDao.listarMaquinas();
+    }
 
     // ---Productos---
 
     public void registrarProducto(Producto producto) {
         productoDao.registrarProducto(producto);
     }
+    
+    
+    @Override
+    public List<Producto> listarProductos() {
+        return lista;
+    }
+   
 }

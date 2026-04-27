@@ -1,0 +1,16 @@
+package dao.impl;
+
+import dao.ProductoDao;
+import modelo.Producto;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProductoDaoImpl implements ProductoDao {
+    private final List<Producto> lista = new ArrayList<>();
+
+    @Override
+    public void registrarProducto(Producto producto) {
+        lista.add(producto);
+    }
+}

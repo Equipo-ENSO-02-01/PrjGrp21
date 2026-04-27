@@ -73,6 +73,15 @@ public class Gestor {
         throw new NoSuchElementException();
     }
     
+    /**
+     * Devuelve el stock de una máquina dada por su ID. Si no hay, devuelve lista vacía. Si la máquina no existe, lanza NoSuchElementException.
+     * @param maquinaId
+     * @return lista de stock de la máquina
+     */
+    public List<Stock> obtenerInventario(int maquinaId) {
+        maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);
+        return stockDao.listarStockMaquina(maquinaId);
+    }
     // LÓGICA DE REPOSICIÓN
 
     /**

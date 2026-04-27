@@ -1,5 +1,7 @@
 package dao;
 
+import java.util.Optional;
+
 import modelo.Maquina;
 
 public interface MaquinaDao {
@@ -8,4 +10,11 @@ public interface MaquinaDao {
      * @param maquina El objeto Maquina que se desea registrar. El ID de la máquina debe ser único.
      */
     void registrarMaquina(Maquina maquina);
+
+     /**
+     * Busca una máquina por su ID.
+     * @param id El ID de la máquina a buscar.
+     * @return Un Optional que contiene la máquina encontrada, o vacío si no se encuentra ninguna máquina con el ID proporcionado.
+     */
+    Optional<Maquina> encontrarMaquinaPorID(int id);
 }

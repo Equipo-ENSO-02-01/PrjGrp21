@@ -5,9 +5,20 @@ import modelo.Maquina;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class MaquinaDaoImpl implements MaquinaDao {
     private final List<Maquina> lista = new ArrayList<>();
+
+    @Override
+    public Optional<Maquina> encontrarMaquinaPorID(int id) {
+        for (Maquina m : lista) {
+            if (m.getId() == id) {
+                return Optional.of(m);
+            }
+        }
+        return Optional.empty();
+    }
 
     @Override
     public void registrarMaquina(Maquina maquina) {

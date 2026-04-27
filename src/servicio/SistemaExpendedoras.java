@@ -2,6 +2,8 @@ package servicio;
 
 import dao.impl.*;
 import modelo.*;
+import java.time.LocalDate;
+import java.util.List;
 
 public class SistemaExpendedoras {
 
@@ -10,8 +12,9 @@ public class SistemaExpendedoras {
 
     private SistemaExpendedoras() {
         this.gestor = new Gestor(
+            new StockDaoImpl(),
             new MaquinaDaoImpl(),
-            new ProductoDaoImpl()
+            new HistorialDaoImpl()
         );
     }
 
@@ -27,9 +30,8 @@ public class SistemaExpendedoras {
         instancia = null;
     }
 
-    // Máquinas
-    public void registrarMaquina(Maquina m) { gestor.registrarMaquina(m); }
-
-    // Productos
-    public void registrarProducto(Producto p) { gestor.registrarProducto(p); }
+    // Reposición
+    public boolean necesitaReposicion(Stock s) { return gestor.necesitaReposicion(s); }
+    public LocalDate fechaLimiteReposicion(Stock s) { return gestor.fechaLimiteReposicion(s); }
+    public List<Stock> detectarReposicion(int maquinaId) { return gestor.detectarReposicion(maquinaId); }
 }

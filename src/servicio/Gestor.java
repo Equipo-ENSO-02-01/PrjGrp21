@@ -2,6 +2,7 @@ package servicio;
 
 import dao.MaquinaDao;
 import dao.StockDao;
+import dao.ProductoDao;
 import dao.HistorialDao;
 import modelo.*;
 
@@ -24,7 +25,53 @@ public class Gestor {
         this.historialDao = historialDao;
     }
 
+    // ---Máquinas---
 
+    public void registrarMaquina(Maquina maquina) {
+        maquinaDao.registrarMaquina(maquina);
+    }
+    
+    public List<Maquina> listarMaquinas() {
+        return maquinaDao.listarMaquinas();
+    }
+
+    // ---Productos---
+
+    public void registrarProducto(Producto producto) {
+        productoDao.registrarProducto(producto);
+    }
+    
+    @Override
+    public List<Producto> listarProductos() {
+        return lista;
+    }
+    
+    //---Stock---
+
+    public void registrarStock(Stock stock) {
+        stockDao.nuevoStock(stock);
+    }
+    
+    /**
+     * Registra la venta de un producto en una máquina dada por sus IDs y la cantidad vendida. Si la máquina o el producto no existen, o si no hay suficiente stock, lanza NoSuchElementException.
+     * @param maquinaId
+     * @param productoId
+     * @param cantidad
+     */
+    public void registrarVenta(int maquinaId, int productoId, int cantidad) {
+        maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);   //Si no existe la máquina, lanza NoSuchElementException
+        List<Stock> stocks = stockDao.listarStockMaquina(maquinaId);
+        for (Stock s : stocks) {
+            if (s.getProducto().getId() == productoId) {
+                s.vender(cantidad);
+                stockDao.actualizarStock(s);
+                historialDao.añadirHistorial(new Historial(s.getMaquina(), s.getProducto(), cantidad));
+                return;
+            }
+        }
+        throw new NoSuchElementException();
+    }
+    
     // LÓGICA DE REPOSICIÓN
 
     /**
@@ -49,9 +96,6 @@ public class Gestor {
         }
 
         return (int) Math.round(totalUnidades / diasConVentas.size());
-    }
-    public List<Maquina> listarMaquinas() {
-        return maquinaDao.listarMaquinas();
     }
 
     /**
@@ -101,12 +145,17 @@ public class Gestor {
         }
         return resultado;
     }
-
     
-    
-    @Override
-    public List<Producto> listarProductos() {
-        return lista;
+    /**
+     * Repone los productos que necesitan reposición en una máquina dada por su ID. Si la máquina no existe, lanza NoSuchElementException.
+     * @param maquinaId
+     */
+    public void reponerMaquina(int maquinaId) {
+        List<Stock> aReponer = detectarReposicion(maquinaId);
+        for (Stock s : aReponer) {
+            s.reponer();
+            stockDao.actualizarStock(s);
+        }
     }
    
 }

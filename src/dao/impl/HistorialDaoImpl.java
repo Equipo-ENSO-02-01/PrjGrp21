@@ -9,6 +9,14 @@ public class HistorialDaoImpl implements HistorialDao {
     private final List<Historial> lista = new ArrayList<>();
 
     /**
+     * Añade un registro al historial. No se comprueba si ya existe o no.
+     * @param h
+     */
+    public void añadirHistorial(Historial h) {
+        lista.add(h);
+    }
+    
+    /**
      * Devuelve el historial de un producto en una máquina dada por sus IDs. Si no hay, devuelve lista vacía.
      * @param maquinaId
      * @param productoId

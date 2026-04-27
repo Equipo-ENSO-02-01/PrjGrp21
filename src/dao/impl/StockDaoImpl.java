@@ -5,6 +5,7 @@ import modelo.Stock;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class StockDaoImpl implements StockDao {
     private final List<Stock> lista = new ArrayList<>();
@@ -23,5 +24,26 @@ public class StockDaoImpl implements StockDao {
             }
         }
         return resultado;
+    }
+    
+    @Override
+    public void nuevoStock(Stock stock) {
+        lista.add(stock);
+    }
+
+    /**
+     * Actualiza el stock de un producto en una máquina al valor indicado. Si no existe, lanza NoSuchElementException.
+     * @param stock
+     */
+    @Override
+    public void actualizarStock(Stock stock) {
+        for (int i = 0; i < lista.size(); i++) {
+            if (lista.get(i).getMaquina().getId() == stock.getMaquina().getId() &&
+                lista.get(i).getProducto().getId() == stock.getProducto().getId()) {
+                lista.set(i, stock);
+                return;
+            }
+        }
+        throw new NoSuchElementException();
     }
 }

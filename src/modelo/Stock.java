@@ -34,4 +34,24 @@ public class Stock {
     public Producto getProducto() { return producto; }
     public int getCantidad() { return cantidad; }
     public int getCapacidadMaxima() { return capacidadMaxima; }
+    
+    /**
+     * Repone el stock hasta la capacidad máxima.
+     */
+    public void reponer() {
+        this.cantidad = capacidadMaxima;
+    }
+
+    /**
+     * Registra una venta. Reduce la cantidad en el número de unidades indicado.
+     * Lanza excepción si no hay stock.
+     */
+    public void vender(int unidades) {
+        if (unidades <= 0)
+            throw new IllegalArgumentException("Las unidades deben ser mayores que 0");
+
+        if (cantidad < unidades)
+            throw new IllegalStateException("Stock insuficiente para: " + producto.getNombre());
+        this.cantidad -= unidades;
+    }
 }

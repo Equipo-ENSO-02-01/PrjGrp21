@@ -40,6 +40,7 @@ public class SistemaExpendedoras {
 
     // Stock
     public void registrarStock(Stock s) { gestor.registrarStock(s); }
+    public List<Stock> obtenerInventario(int maquinaId) { return gestor.obtenerInventario(maquinaId); }
     public void registrarVenta(int maquinaId, int productoId, int unidades) { gestor.registrarVenta(maquinaId, productoId, unidades); }
 
     // Reposición
@@ -47,4 +48,5 @@ public class SistemaExpendedoras {
     public LocalDate fechaLimiteReposicion(Stock s) { return gestor.fechaLimiteReposicion(s); }
     public List<Stock> detectarReposicion(int maquinaId) { return gestor.detectarReposicion(maquinaId); }
     public void reponerMaquina(int maquinaId) { gestor.reponerMaquina(maquinaId); }
+    
 }

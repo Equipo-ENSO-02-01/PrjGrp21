@@ -13,4 +13,9 @@ public class ProductoDaoImpl implements ProductoDao {
     public void registrarProducto(Producto producto) {
         lista.add(producto);
     }
+    
+    @Override
+    public List<Producto> listarProductos() {
+        return lista;
+    }
 }

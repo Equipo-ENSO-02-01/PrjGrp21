@@ -14,6 +14,7 @@ public class SistemaExpendedoras {
         this.gestor = new Gestor(
             new StockDaoImpl(),
             new MaquinaDaoImpl(),
+            new ProductoDaoImpl(),
             new HistorialDaoImpl()
         );
     }
@@ -40,6 +41,7 @@ public class SistemaExpendedoras {
 
     // Stock
     public void registrarStock(Stock s) { gestor.registrarStock(s); }
+    public List<Stock> obtenerInventario(int maquinaId) { return gestor.obtenerInventario(maquinaId); }
     public void registrarVenta(int maquinaId, int productoId, int unidades) { gestor.registrarVenta(maquinaId, productoId, unidades); }
 
     // Reposición

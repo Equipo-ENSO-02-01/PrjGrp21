@@ -15,15 +15,7 @@ import static org.mockito.Mockito.verify;
 
 public class MaquinaDaoImplTest {
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 	private MaquinaDao maquinaDao;
-=======
-    private MaquinaDao maquinaDao;
->>>>>>> 89b04ee675d53dd7d36265ab5f81b2d72ad7f9ad
-=======
-    private MaquinaDao maquinaDao;
->>>>>>> 0029556a733520bb428359eaae61a3e1df8f5556
     private Maquina m;
 
     @BeforeEach

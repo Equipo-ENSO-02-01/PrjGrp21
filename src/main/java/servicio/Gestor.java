@@ -60,7 +60,11 @@ public class Gestor {
      * @param cantidad
      */
     public void registrarVenta(int maquinaId, int productoId, int cantidad) {
-        maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);   //Si no existe la máquina, lanza NoSuchElementException
+        if (cantidad < 0)
+        		throw new IllegalArgumentException("La cantidad no puede ser menor que 0");
+        if (cantidad == 0)
+    			throw new IllegalArgumentException("La cantidad no puede ser igual a 0");
+    		maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);   //Si no existe la máquina, lanza NoSuchElementException
         List<Stock> stocks = stockDao.listarStockMaquina(maquinaId);
         for (Stock s : stocks) {
             if (s.getProducto().getId() == productoId) {
@@ -101,6 +105,8 @@ public class Gestor {
             totalUnidades += v.getUnidadesVendidas();
         }
 
+        if (totalUnidades == 0) return 0;
+        
         Set<LocalDate> diasConVentas = new HashSet<>();
         for (Historial v : ventas) {
             diasConVentas.add(v.getFecha());
@@ -149,7 +155,11 @@ public class Gestor {
         maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);
 
         List<Stock> resultado = new ArrayList<>();
-        for (Stock s : stockDao.listarStockMaquina(maquinaId)) {
+        List<Stock> stocks = stockDao.listarStockMaquina(maquinaId);
+        
+        if (stocks.isEmpty()) return resultado;
+        
+        for (Stock s : stocks) {
             if (necesitaReposicion(s)) {
                 resultado.add(s);
             }

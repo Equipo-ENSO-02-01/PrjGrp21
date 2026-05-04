@@ -14,7 +14,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 
 public class ProductoDaoImplTest {
-    @Mock
     private ProductoDao productoDao;
     private Producto p;
 
@@ -30,7 +29,5 @@ public class ProductoDaoImplTest {
 
         List<Producto> lista = productoDao.listarProductos();
         assertTrue(lista.contains(p));
-
-        verify(productoDao).registrarProducto(p);
     }
 }

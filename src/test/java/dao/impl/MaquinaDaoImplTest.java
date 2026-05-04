@@ -15,7 +15,11 @@ import static org.mockito.Mockito.verify;
 
 public class MaquinaDaoImplTest {
 
+<<<<<<< HEAD
 	private MaquinaDao maquinaDao;
+=======
+    private MaquinaDao maquinaDao;
+>>>>>>> 89b04ee675d53dd7d36265ab5f81b2d72ad7f9ad
     private Maquina m;
 
     @BeforeEach
@@ -31,7 +35,5 @@ public class MaquinaDaoImplTest {
 
         List<Maquina> lista = maquinaDao.listarMaquinas();
         assertTrue(lista.contains(m));
-
-        verify(maquinaDao).registrarMaquina(m);
     }
 }

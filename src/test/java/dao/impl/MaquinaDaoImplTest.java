@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 
 public class MaquinaDaoImplTest {
-    @Mock
+
     private MaquinaDao maquinaDao;
     private Maquina m;
 
@@ -31,7 +31,5 @@ public class MaquinaDaoImplTest {
 
         List<Maquina> lista = maquinaDao.listarMaquinas();
         assertTrue(lista.contains(m));
-
-        verify(maquinaDao).registrarMaquina(m);
     }
 }

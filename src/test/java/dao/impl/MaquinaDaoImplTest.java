@@ -14,8 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 
 public class MaquinaDaoImplTest {
-    @Mock
-    private MaquinaDao maquinaDao;
+
+	private MaquinaDao maquinaDao;
     private Maquina m;
 
     @BeforeEach

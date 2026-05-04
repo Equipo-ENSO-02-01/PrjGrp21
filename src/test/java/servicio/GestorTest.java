@@ -4,8 +4,7 @@ import dao.MaquinaDao;
 import dao.StockDao;
 import dao.ProductoDao;
 import dao.HistorialDao;
-import modelo.Maquina;
-import modelo.Stock;
+import modelo.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -34,16 +34,21 @@ class GestorTest {
     private HistorialDao historialDao;
 
     private Gestor gestor;
+    private Maquina m;
+    private Producto producto;
 
     @BeforeEach
     void setUp() {
         gestor = new Gestor(stockDao, maquinaDao, productoDao, historialDao);
+        m = new Maquina(1, "M1", 0.0, 0.0);
+        producto = new Producto(1, "Agua");
     }
+    
+    //CAJA NEGRA
 
     @Test
     void deberiaDevolverInventarioSiMaquinaExiste() {
 
-        Maquina m = new Maquina(1, "M1", 0.0, 0.0);
         List<Stock> lista = new ArrayList<>();
 
         when(maquinaDao.encontrarMaquinaPorID(1))
@@ -63,8 +68,6 @@ class GestorTest {
     @Test
     void deberiaDevolverListaVaciaSiNoHayStock() {
 
-        Maquina m = new Maquina(1, "M1", 0.0, 0.0);
-
         when(maquinaDao.encontrarMaquinaPorID(1))
                 .thenReturn(Optional.of(m));
 
@@ -82,10 +85,199 @@ class GestorTest {
         when(maquinaDao.encontrarMaquinaPorID(999))
                 .thenReturn(Optional.empty());
 
-        assertThrows(NoSuchElementException.class, () -> {
-            gestor.obtenerInventario(999);
-        });
+        assertThrows(NoSuchElementException.class, 
+        		() -> gestor.obtenerInventario(999));
 
+        verify(maquinaDao).encontrarMaquinaPorID(999);
         verify(stockDao, never()).listarStockMaquina(anyInt());
+    }
+    
+  //fechaLimiteReposicion
+    @Test
+    void sinHistorial_devuelveLocalDateMax() {
+        Stock stock = new Stock(m, producto, 5, 10);
+        List<Historial> lista = new ArrayList<>();
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(lista);
+
+        assertEquals(LocalDate.MAX, gestor.fechaLimiteReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void conHistorial_stockSuficiente_devuelveFechaFutura() {
+        Stock stock = new Stock(m, producto, 10, 20);	//Se espera que el stock sea suficiente para hoy +`4 días -> Consumo aproximado de 2 uds/día
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(2);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(h2.getUnidadesVendidas()).thenReturn(2);
+        when(h2.getFecha()).thenReturn(hoy.minusDays(1));
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1, h2));
+
+        assertEquals(hoy.plusDays(4), gestor.fechaLimiteReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void conHistorial_stockParaUnDia_devuelveHoy() {
+        Stock stock = new Stock(m, producto, 3, 10);	//Se espera que el stock deba reponerse hoy
+
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1));
+
+        assertEquals(hoy, gestor.fechaLimiteReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void conHistorial_stockAgotado_devuelveAyer() {
+        Stock stock = new Stock(m, producto, 1, 10);
+        stock.vender(1); 	//Vender todo
+        
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(5);
+        when(h1.getFecha()).thenReturn(hoy);
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1));
+
+        assertEquals(hoy.minusDays(1), gestor.fechaLimiteReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+    
+    //necesitaReposicion
+    @Test
+    void necesitaReposicion_fechaLimiteHoyOAnterior_devuelveTrue() {
+        Stock stock = new Stock(m, producto, 3, 10);
+
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1));
+
+        assertTrue(gestor.necesitaReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void necesitaReposicion_fechaLimiteFutura_devuelveFalse() {
+        Stock stock = new Stock(m, producto, 10, 20);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(2);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(h2.getUnidadesVendidas()).thenReturn(2);
+        when(h2.getFecha()).thenReturn(hoy.minusDays(1));
+        
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1, h2));
+
+        assertFalse(gestor.necesitaReposicion(stock));
+        
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+    
+    //detectarReposicion
+    @Test
+    void detectarReposicion_maquinaNoExiste_lanzaExcepcion() {
+        when(maquinaDao.encontrarMaquinaPorID(999))
+            .thenReturn(Optional.empty());
+
+        assertThrows(NoSuchElementException.class,
+            () -> gestor.detectarReposicion(999));
+
+        verify(maquinaDao).encontrarMaquinaPorID(999);
+        verify(stockDao, never()).listarStockMaquina(anyInt());
+    }
+
+    @Test
+    void detectarReposicion_ningunProductoNecesitaReposicion_devuelveListaVacia() {
+        Stock stock = new Stock(m, producto, 10, 20);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
+
+        when(h1.getUnidadesVendidas()).thenReturn(2);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(h2.getUnidadesVendidas()).thenReturn(2);
+        when(h2.getFecha()).thenReturn(hoy.minusDays(1));
+        
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1, h2));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertTrue(resultado.isEmpty());
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void detectarReposicion_algunosNecesitanReposicion_devuelveParcial() {
+        Producto producto2 = new Producto(2, "Refresco");
+        Stock stockNecesita = new Stock(m, producto, 3, 10);
+        Stock stockNoNecesita = new Stock(m, producto2, 10, 20);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        Historial h3 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockNecesita, stockNoNecesita));
+
+        //Producto 1: Consumo de 3 uds/día: Necesita reposición
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        //Producto 2: Consumo de 2 uds/día: No necesita reposición
+        when(h2.getUnidadesVendidas()).thenReturn(2);
+        when(h2.getFecha()).thenReturn(hoy);
+        when(h3.getUnidadesVendidas()).thenReturn(2);
+        when(h3.getFecha()).thenReturn(hoy.minusDays(1));
+        when(historialDao.consultarHistorialStock(1, 2)).thenReturn(List.of(h2, h3));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertEquals(1, resultado.size());
+        assertTrue(resultado.contains(stockNecesita));
+        assertFalse(resultado.contains(stockNoNecesita));
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao).consultarHistorialStock(1, 1);
+        verify(historialDao).consultarHistorialStock(1, 2);
     }
 }

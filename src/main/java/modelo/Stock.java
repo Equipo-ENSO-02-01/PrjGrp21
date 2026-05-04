@@ -47,9 +47,16 @@ public class Stock {
      * Lanza excepción si no hay stock.
      */
     public void vender(int unidades) {
-        if (unidades <= 0)
+        if (unidades < 0)
             throw new IllegalArgumentException("Las unidades deben ser mayores que 0");
+        
+        if (unidades == 0)
+        		throw new IllegalArgumentException("Las unidades no pueden ser 0");
 
+        if (cantidad > 999999999) {
+        		throw new IllegalArgumentException("No puedes comprar más de 999999999");
+        }
+        
         if (cantidad < unidades)
             throw new IllegalStateException("Stock insuficiente para: " + producto.getNombre());
         this.cantidad -= unidades;

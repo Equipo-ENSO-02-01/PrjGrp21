@@ -1,6 +1,7 @@
 package dao.impl;
 
 import dao.MaquinaDao;
+
 import modelo.Maquina;
 import modelo.Producto;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,6 +12,8 @@ import servicio.Gestor;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verify;
 
 public class MaquinaDaoImplTest {
@@ -32,4 +35,29 @@ public class MaquinaDaoImplTest {
         List<Maquina> lista = maquinaDao.listarMaquinas();
         assertTrue(lista.contains(m));
     }
+    
+    @Test
+    void deberiaDevolverListaVaciaSiNoHayMaquinas() {
+
+        List<Maquina> resultado = maquinaDao.listarMaquinas();
+
+        assertNotNull(resultado);
+        assertEquals(0, resultado.size());
+    }
+
+    @Test
+    void deberiaDevolverTodasLasMaquinasRegistradas() {
+
+        maquinaDao.registrarMaquina(new Maquina(1, "Maquina Norte", 43.0, -2.0));
+        maquinaDao.registrarMaquina(new Maquina(2, "Maquina Sur",   41.0, -3.0));
+        maquinaDao.registrarMaquina(new Maquina(3, "Maquina Este",  40.5, -1.5));
+
+        List<Maquina> resultado = maquinaDao.listarMaquinas();
+
+        assertEquals(3, resultado.size());
+        assertTrue(resultado.stream().anyMatch(m -> m.getId() == 1));
+        assertTrue(resultado.stream().anyMatch(m -> m.getId() == 2));
+        assertTrue(resultado.stream().anyMatch(m -> m.getId() == 3));
+    }
+
 }

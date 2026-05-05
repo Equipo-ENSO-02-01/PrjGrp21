@@ -218,7 +218,7 @@ class  GestorTest {
     }
 
     @Test
-    void detectarReposicion_ningunProductoNecesitaReposicion_devuelveListaVacia() {
+    void detectarReposicion_ningunProductoNecesitaReposicion() {
         Stock stock = new Stock(m, producto, 10, 20);
 
         Historial h1 = mock(Historial.class);
@@ -245,7 +245,7 @@ class  GestorTest {
     }
 
     @Test
-    void detectarReposicion_algunosNecesitanReposicion_devuelveParcial() {
+    void detectarReposicion_algunosNecesitanReposicion() {
         Producto producto2 = new Producto(2, "Refresco");
         Stock stockNecesita = new Stock(m, producto, 3, 10);
         Stock stockNoNecesita = new Stock(m, producto2, 10, 20);
@@ -275,6 +275,132 @@ class  GestorTest {
         assertEquals(1, resultado.size());
         assertTrue(resultado.contains(stockNecesita));
         assertFalse(resultado.contains(stockNoNecesita));
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao).consultarHistorialStock(1, 1);
+        verify(historialDao).consultarHistorialStock(1, 2);
+    }
+    
+    //CAJA BLANCA
+    
+    //detectarReposicion
+    @Test
+    void detectarReposicion_maquinaNoExiste_CB() {
+	    	 when(maquinaDao.encontrarMaquinaPorID(999))
+	         .thenReturn(Optional.empty());
+	
+	     assertThrows(NoSuchElementException.class,
+	         () -> gestor.detectarReposicion(999));
+	
+	     verify(maquinaDao).encontrarMaquinaPorID(999);
+	     verify(stockDao, never()).listarStockMaquina(anyInt());
+	 }
+
+    @Test
+    void detectarReposicion_stockVacio_devuelveListaVacia() {
+        when(maquinaDao.encontrarMaquinaPorID(1))
+            .thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+            .thenReturn(List.of());
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertTrue(resultado.isEmpty());
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao, never()).consultarHistorialStock(anyInt(), anyInt());
+    }
+
+    @Test
+    void detectarReposicion_ningunProductoNecesitaReposicion_devuelveListaVacia() {
+	    Stock stock = new Stock(m, producto, 10, 20);
+		
+	    Historial h1 = mock(Historial.class);
+	    Historial h2 = mock(Historial.class);
+	    LocalDate hoy = LocalDate.now();
+	
+	    when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+	    when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
+	
+	    when(h1.getUnidadesVendidas()).thenReturn(2);
+	    when(h1.getFecha()).thenReturn(hoy);
+	    when(h2.getUnidadesVendidas()).thenReturn(2);
+	    when(h2.getFecha()).thenReturn(hoy.minusDays(1));
+	    
+	    when(historialDao.consultarHistorialStock(1, 1))
+	        .thenReturn(List.of(h1, h2));
+	
+	    List<Stock> resultado = gestor.detectarReposicion(1);
+	
+	    assertTrue(resultado.isEmpty());
+	    verify(maquinaDao).encontrarMaquinaPorID(1);
+	    verify(stockDao).listarStockMaquina(1);
+	    verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void detectarReposicion_algunosNecesitanReposicion_devuelveListaParcial() {
+    	Producto producto2 = new Producto(2, "Refresco");
+        Stock stockNecesita = new Stock(m, producto, 3, 10);
+        Stock stockNoNecesita = new Stock(m, producto2, 10, 20);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        Historial h3 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockNecesita, stockNoNecesita));
+
+        //Producto 1: Consumo de 3 uds/día: Necesita reposición
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        //Producto 2: Consumo de 2 uds/día: No necesita reposición
+        when(h2.getUnidadesVendidas()).thenReturn(2);
+        when(h2.getFecha()).thenReturn(hoy);
+        when(h3.getUnidadesVendidas()).thenReturn(2);
+        when(h3.getFecha()).thenReturn(hoy.minusDays(1));
+        when(historialDao.consultarHistorialStock(1, 2)).thenReturn(List.of(h2, h3));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertEquals(1, resultado.size());
+        assertTrue(resultado.contains(stockNecesita));
+        assertFalse(resultado.contains(stockNoNecesita));
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao).consultarHistorialStock(1, 1);
+        verify(historialDao).consultarHistorialStock(1, 2);
+    }
+
+    @Test
+    void detectarReposicion_todosNecesitanReposicion_devuelveTodos() {
+        Producto producto2 = new Producto(2, "Refresco");
+        Stock stock1 = new Stock(m, producto, 3, 10);
+        Stock stock2 = new Stock(m, producto2, 3, 10);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock1, stock2));
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        when(h2.getUnidadesVendidas()).thenReturn(3);
+        when(h2.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 2)).thenReturn(List.of(h2));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertEquals(2, resultado.size());
+        assertTrue(resultado.contains(stock1));
+        assertTrue(resultado.contains(stock2));
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao).consultarHistorialStock(1, 1);

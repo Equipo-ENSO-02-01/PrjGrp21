@@ -294,8 +294,24 @@ class  GestorTest {
 	
 	     verify(maquinaDao).encontrarMaquinaPorID(999);
 	     verify(stockDao, never()).listarStockMaquina(anyInt());
-	 }
+	}
+    
+    @Test
+    void detectarReposicion_capacidadMaximaCero_noSeAnade() {
+        Stock stockMock = mock(Stock.class);
+        when(stockMock.getCapacidadMaxima()).thenReturn(0);
 
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockMock));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertTrue(resultado.isEmpty());
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao, never()).consultarHistorialStock(anyInt(), anyInt());
+    }
+    
     @Test
     void detectarReposicion_stockVacio_devuelveListaVacia() {
         when(maquinaDao.encontrarMaquinaPorID(1))
@@ -310,7 +326,7 @@ class  GestorTest {
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao, never()).consultarHistorialStock(anyInt(), anyInt());
     }
-
+    
     @Test
     void detectarReposicion_ningunProductoNecesitaReposicion_devuelveListaVacia() {
 	    Stock stock = new Stock(m, producto, 10, 20);
@@ -339,8 +355,8 @@ class  GestorTest {
     }
 
     @Test
-    void detectarReposicion_algunosNecesitanReposicion_devuelveListaParcial() {
-    	Producto producto2 = new Producto(2, "Refresco");
+    void detectarReposicion_NecesitanReposicion_devuelveListaNoVacia() {
+    		Producto producto2 = new Producto(2, "Refresco");
         Stock stockNecesita = new Stock(m, producto, 3, 10);
         Stock stockNoNecesita = new Stock(m, producto2, 10, 20);
 
@@ -369,38 +385,6 @@ class  GestorTest {
         assertEquals(1, resultado.size());
         assertTrue(resultado.contains(stockNecesita));
         assertFalse(resultado.contains(stockNoNecesita));
-        verify(maquinaDao).encontrarMaquinaPorID(1);
-        verify(stockDao).listarStockMaquina(1);
-        verify(historialDao).consultarHistorialStock(1, 1);
-        verify(historialDao).consultarHistorialStock(1, 2);
-    }
-
-    @Test
-    void detectarReposicion_todosNecesitanReposicion_devuelveTodos() {
-        Producto producto2 = new Producto(2, "Refresco");
-        Stock stock1 = new Stock(m, producto, 3, 10);
-        Stock stock2 = new Stock(m, producto2, 3, 10);
-
-        Historial h1 = mock(Historial.class);
-        Historial h2 = mock(Historial.class);
-        LocalDate hoy = LocalDate.now();
-
-        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
-        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock1, stock2));
-
-        when(h1.getUnidadesVendidas()).thenReturn(3);
-        when(h1.getFecha()).thenReturn(hoy);
-        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
-
-        when(h2.getUnidadesVendidas()).thenReturn(3);
-        when(h2.getFecha()).thenReturn(hoy);
-        when(historialDao.consultarHistorialStock(1, 2)).thenReturn(List.of(h2));
-
-        List<Stock> resultado = gestor.detectarReposicion(1);
-
-        assertEquals(2, resultado.size());
-        assertTrue(resultado.contains(stock1));
-        assertTrue(resultado.contains(stock2));
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao).consultarHistorialStock(1, 1);

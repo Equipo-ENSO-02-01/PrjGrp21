@@ -29,4 +29,9 @@ public class MaquinaDaoImpl implements MaquinaDao {
     public List<Maquina> listarMaquinas() {
         return lista;
     }
+    
+    @Override
+    public void eliminarMaquina(int id) {
+        lista.removeIf(m -> m.getId() == id);
+    }
 }

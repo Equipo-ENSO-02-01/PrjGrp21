@@ -24,4 +24,9 @@ public interface MaquinaDao {
      */
     List<Maquina> listarMaquinas();
 
+    /**
+     * Elimina la máquina con id igual al introducido
+     * @param id
+     */
+    public void eliminarMaquina(int id);
 }

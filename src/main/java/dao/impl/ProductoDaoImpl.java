@@ -18,4 +18,9 @@ public class ProductoDaoImpl implements ProductoDao {
     public List<Producto> listarProductos() {
         return lista;
     }
+    
+     @Override
+     public void eliminarProducto(int id) {
+        lista.removeIf(p -> p.getId() == id);
+     }
 }

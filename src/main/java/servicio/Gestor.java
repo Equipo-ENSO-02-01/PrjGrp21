@@ -185,5 +185,15 @@ public class Gestor {
         		}
         }
     }
+    
+  //---Historial---
+
+    public List<Historial> consultarHistorial() {
+        return historialDao.consultarHistorial();
+    }
+
+    public List<Historial> consultarHistorialMaquina(int maquinaId) {
+        return historialDao.consultarHistorialMaquina(maquinaId);
+    }
    
 }

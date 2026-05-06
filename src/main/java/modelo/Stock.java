@@ -18,11 +18,11 @@ public class Stock {
     public Stock(Maquina maquina, Producto producto,
                  int cantidad, int capacidadMaxima) {
         if (cantidad < 0)
-            throw new IllegalArgumentException("La cantidad no puede ser negativa");
+            throw new IllegalArgumentException();
         if (capacidadMaxima <= 0)
-            throw new IllegalArgumentException("La capacidad máxima debe ser positiva");
+            throw new IllegalArgumentException();
          if (cantidad > capacidadMaxima)
-            throw new IllegalArgumentException("La cantidad no puede superar la capacidad máxima");
+            throw new IllegalArgumentException();
 
         this.maquina = maquina;
         this.producto = producto;
@@ -48,17 +48,17 @@ public class Stock {
      */
     public void vender(int unidades) {
         if (unidades < 0)
-            throw new IllegalArgumentException("Las unidades deben ser mayores que 0");
+            throw new IllegalArgumentException();
         
         if (unidades == 0)
-        		throw new IllegalArgumentException("Las unidades no pueden ser 0");
+        		throw new IllegalArgumentException();
 
-        if (cantidad > 999999999) {
-        		throw new IllegalArgumentException("No puedes comprar más de 999999999");
+        if (unidades > 999999999) {
+        		throw new IllegalArgumentException();
         }
         
         if (cantidad < unidades)
-            throw new IllegalStateException("Stock insuficiente para: " + producto.getNombre());
+            throw new IllegalStateException();
         this.cantidad -= unidades;
     }
 }

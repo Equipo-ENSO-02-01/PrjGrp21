@@ -49,4 +49,8 @@ public class SistemaExpendedoras {
     public LocalDate fechaLimiteReposicion(Stock s) { return gestor.fechaLimiteReposicion(s); }
     public List<Stock> detectarReposicion(int maquinaId) { return gestor.detectarReposicion(maquinaId); }
     public void reponerMaquina(int maquinaId) { gestor.reponerMaquina(maquinaId); }
+    
+ // Historial
+    public List<Historial> consultarHistorial() { return gestor.consultarHistorial(); }
+    public List<Historial> consultarHistorialMaquina(int maquinaId) { return gestor.consultarHistorialMaquina(maquinaId); }
 }

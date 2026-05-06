@@ -59,5 +59,47 @@ public class MaquinaDaoImplTest {
         assertTrue(resultado.stream().anyMatch(m -> m.getId() == 2));
         assertTrue(resultado.stream().anyMatch(m -> m.getId() == 3));
     }
+    
+    @Test
+    void deberiaEliminarMaquinaSiExiste() {
+
+        Maquina m1 = new Maquina(1, "M1", 0, 0);
+        Maquina m2 = new Maquina(2, "M2", 0, 0);
+
+        maquinaDao.registrarMaquina(m1);
+        maquinaDao.registrarMaquina(m2);
+
+        maquinaDao.eliminarMaquina(1);
+
+        List<Maquina> resultado = maquinaDao.listarMaquinas();
+
+        assertEquals(1, resultado.size());
+        assertEquals(2, resultado.get(0).getId());
+    }
+
+    @Test
+    void noDeberiaCambiarListaSiIdNoExiste() {
+
+        Maquina m1 = new Maquina(1, "M1", 0, 0);
+
+        maquinaDao.registrarMaquina(m1);
+
+        maquinaDao.eliminarMaquina(99);
+
+        List<Maquina> resultado = maquinaDao.listarMaquinas();
+
+        assertEquals(1, resultado.size());
+    }
+
+    @Test
+    void noDeberiaFallarsiListaEstaVacia() {
+
+        maquinaDao.eliminarMaquina(1);
+
+        List<Maquina> resultado = maquinaDao.listarMaquinas();
+
+        assertTrue(resultado.isEmpty());
+    }
+
 
 }

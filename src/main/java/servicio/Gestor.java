@@ -172,15 +172,16 @@ public class Gestor {
      * @param maquinaId
      */
     public void reponerMaquina(int maquinaId) {
+        List<Stock> stockActual = stockDao.listarStockMaquina(maquinaId);
         List<Stock> aReponer = detectarReposicion(maquinaId);
-        
-        if (aReponer.isEmpty()) return;
+
+        if (stockActual.isEmpty()) return;
         
         for (Stock s : aReponer) {
         		if (s.getCantidad() < s.getCapacidadMaxima()) {
         			if (stockDao.listarStockMaquina(maquinaId).contains(s)) {
-		            s.reponer();
-		            stockDao.actualizarStock(s);
+		                s.reponer();
+		                stockDao.actualizarStock(s);
         			}
         		}
         }

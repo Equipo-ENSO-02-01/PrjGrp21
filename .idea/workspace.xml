@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2ad2355a-65f4-4f8c-a91c-39f3e2249ef2" name="Changes" comment="" />
+    <list default="true" id="2ad2355a-65f4-4f8c-a91c-39f3e2249ef2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/servicio/Gestor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servicio/Gestor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -44,29 +48,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.GestorIagoTest.executor": "Run",
-    "JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente.executor": "Run",
-    "JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao.executor": "Run",
-    "JUnit.GestorIagoTestCajaNegra.executor": "Run",
-    "JUnit.dao.impl in PrjGrp21.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.GestorIagoTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GestorIagoTestCajaNegra.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GestorTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.dao.impl in PrjGrp21.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;iago/caja__blanca&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="JUnit.dao.impl in PrjGrp21">
+}</component>
+  <component name="RunManager" selected="JUnit.GestorTest">
     <configuration name="GestorIagoTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="PrjGrp21" />
       <extension name="coverage">
@@ -116,7 +121,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="GestorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="PrjGrp21" />
       <extension name="coverage">
         <pattern>
@@ -124,10 +129,11 @@
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
+      <option name="ALTERNATIVE_JRE_PATH" value="temurin-26" />
       <option name="PACKAGE_NAME" value="servicio" />
-      <option name="MAIN_CLASS_NAME" value="servicio.GestorIagoTest" />
-      <option name="METHOD_NAME" value="registrarMaquina_delegaExactamenteUnaVezAlDao" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="MAIN_CLASS_NAME" value="servicio.GestorTest" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -161,11 +167,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.GestorTest" />
         <item itemvalue="JUnit.dao.impl in PrjGrp21" />
         <item itemvalue="JUnit.GestorIagoTestCajaNegra" />
         <item itemvalue="JUnit.GestorIagoTest" />
         <item itemvalue="JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente" />
-        <item itemvalue="JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao" />
       </list>
     </recent_temporary>
   </component>
@@ -186,7 +192,20 @@
       <option name="presentableId" value="Default" />
       <updated>1777749539222</updated>
       <workItem from="1777749540200" duration="13604000" />
-      <workItem from="1777904631637" duration="4485000" />
+      <workItem from="1777904631637" duration="5098000" />
+      <workItem from="1778054234776" duration="5055000" />
+      <workItem from="1778061301768" duration="1918000" />
+      <workItem from="1778069753757" duration="135000" />
+      <workItem from="1778083224466" duration="2439000" />
+      <workItem from="1778090530422" duration="3528000" />
+      <workItem from="1778152251884" duration="271000" />
+      <workItem from="1778152548027" duration="1958000" />
+      <workItem from="1778159944298" duration="1843000" />
+      <workItem from="1778179127046" duration="1380000" />
+      <workItem from="1778181421186" duration="921000" />
+      <workItem from="1778191681559" duration="2657000" />
+      <workItem from="1778230837974" duration="75000" />
+      <workItem from="1778231874753" duration="6431000" />
     </task>
     <servers />
   </component>

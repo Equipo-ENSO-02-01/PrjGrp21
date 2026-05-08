@@ -409,7 +409,8 @@ class  GestorTest {
 
 
 
-    //CAJA BLANCA (IAGO)
+
+//CAJA BLANCA (IAGO)
 
     //reponerMaquina
 
@@ -424,15 +425,14 @@ class  GestorTest {
         verify(stockDao, never()).actualizarStock(any());
     }
 
-    // FOR: NO (Plantear mas adelante, ahora mismo no idea de como se hace)
+    // FOR: NO
     @Test
     void reponerMaquina_nadaNecesitaReposicion_FOR() {
-        Stock stockMock = mock(Stock.class);
-
+        Stock stock = new Stock(m, producto, 5, 10);
 
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
         when(stockDao.listarStockMaquina(1))
-                .thenReturn(List.of(stockMock))         // primera llamada: stockActual no vacío
+                .thenReturn(List.of(stock))         // primera llamada: stockActual no vacío
                 .thenReturn(List.of());                 // segunda llamada (dentro de detectarReposicion): aReponer vacío
 
         gestor.reponerMaquina(1);
@@ -443,15 +443,10 @@ class  GestorTest {
     // FOR: SI, PRIMER IF: NO
     @Test
     void reponerMaquina_cantidadIgualACapacidadMaxima() {
-        Stock stockMock = mock(Stock.class);
-        when(stockMock.getMaquina()).thenReturn(m);
-        when(stockMock.getProducto()).thenReturn(producto);
-        when(stockMock.getCantidad()).thenReturn(10);
-        when(stockMock.getCapacidadMaxima()).thenReturn(10); // cantidad == capacidadMaxima
+        Stock stock = new Stock(m, producto, 10, 10);
 
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
-        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockMock));
-
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
 
         Historial h1 = mock(Historial.class);
         LocalDate hoy = LocalDate.now();
@@ -467,21 +462,18 @@ class  GestorTest {
 
     @Test
     void reponerMaquina_stockNoEstaEnLista() {
-        Stock stockMock = mock(Stock.class);
-        when(stockMock.getMaquina()).thenReturn(m);
-        when(stockMock.getProducto()).thenReturn(producto);
-        when(stockMock.getCantidad()).thenReturn(3);
-        when(stockMock.getCapacidadMaxima()).thenReturn(10);
+        Stock stock = new Stock(m, producto, 3, 10);
 
         Historial h1 = mock(Historial.class);
         LocalDate hoy = LocalDate.now();
 
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
         when(stockDao.listarStockMaquina(1))
-                .thenReturn(List.of(stockMock))     // primera llamada: para listarStockMaquina
-                .thenReturn(List.of(stockMock))     // segunda llamada: para detectarReposicion
-                .thenReturn(List.of());         // segunda llamada: contains devuelve false (forzarlo porque sino creo que es imposible)
+                .thenReturn(List.of(stock))     // primera llamada: para listarStockMaquina
+                .thenReturn(List.of(stock))     // segunda llamada: para detectarReposicion
+                .thenReturn(List.of());         //segunda llamada: contains devuelve false (forzarlo porque sino creo que es imposible)
 
+//REVIDAR ETPMAS DI ESNECESARIO IDRNTIFX/
         when(h1.getUnidadesVendidas()).thenReturn(3);
         when(h1.getFecha()).thenReturn(hoy);
         when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
@@ -493,17 +485,13 @@ class  GestorTest {
 
     @Test
     void reponerMaquina_ambosIfTrue() {
-        Stock stockMock = mock(Stock.class);
-        when(stockMock.getMaquina()).thenReturn(m);
-        when(stockMock.getProducto()).thenReturn(producto);
-        when(stockMock.getCantidad()).thenReturn(3);
-        when(stockMock.getCapacidadMaxima()).thenReturn(10);
+        Stock stock = new Stock(m, producto, 3, 10);
 
         Historial h1 = mock(Historial.class);
         LocalDate hoy = LocalDate.now();
 
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
-        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockMock));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
 
         when(h1.getUnidadesVendidas()).thenReturn(3);
         when(h1.getFecha()).thenReturn(hoy);
@@ -511,7 +499,10 @@ class  GestorTest {
 
         gestor.reponerMaquina(1);
 
-        verify(stockDao).actualizarStock(stockMock);
+        verify(stockDao).actualizarStock(stock);
+//AA: FALTA     assertEquals(10, stock.getCantidad());
     }
+
+
 
 }

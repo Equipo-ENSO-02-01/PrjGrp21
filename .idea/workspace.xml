@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="2ad2355a-65f4-4f8c-a91c-39f3e2249ef2" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/servicio/Gestor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/servicio/Gestor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -205,7 +204,9 @@
       <workItem from="1778181421186" duration="921000" />
       <workItem from="1778191681559" duration="2657000" />
       <workItem from="1778230837974" duration="75000" />
-      <workItem from="1778231874753" duration="6431000" />
+      <workItem from="1778231874753" duration="6676000" />
+      <workItem from="1778252971691" duration="1010000" />
+      <workItem from="1778277868587" duration="666000" />
     </task>
     <servers />
   </component>

@@ -500,7 +500,7 @@ class  GestorTest {
         gestor.reponerMaquina(1);
 
         verify(stockDao).actualizarStock(stock);
-//AA: FALTA     assertEquals(10, stock.getCantidad());
+        assertEquals(10, stock.getCantidad());
     }
 
 

@@ -519,5 +519,84 @@ class  GestorTest {
     }
 
 
+    @Test
+    void registrarVenta_cantidadNegativa_lanzaExcepcion() {
+        assertThrows(IllegalArgumentException.class,
+                () -> gestor.registrarVenta(1, 1, -5));
+
+        verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
+    }
+
+
+    @Test
+    void registrarVenta_cantidadCero_lanzaExcepcion() {
+        assertThrows(IllegalArgumentException.class,
+                () -> gestor.registrarVenta(1, 1, 0));
+
+        verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
+    }
+
+
+    @Test
+    void registrarVenta_maquinaNoExiste_lanzaExcepcion() {
+        when(maquinaDao.encontrarMaquinaPorID(999))
+                .thenReturn(Optional.empty());
+
+        assertThrows(NoSuchElementException.class,
+                () -> gestor.registrarVenta(999, 1, 2));
+
+        verify(stockDao, never()).listarStockMaquina(anyInt());
+    }
+
+
+    @Test
+    void registrarVenta_listaStocksVacia_lanzaExcepcion() {
+        when(maquinaDao.encontrarMaquinaPorID(1))
+                .thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+                .thenReturn(List.of());
+
+        assertThrows(NoSuchElementException.class,
+                () -> gestor.registrarVenta(1, 1, 2));
+
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(stockDao, never()).actualizarStock(any());
+        verify(historialDao, never()).añadirHistorial(any());
+    }
+
+    @Test
+    void registrarVenta_productoEncontrado_ventaOk() {
+        Stock s = new Stock(m, producto, 10, 20);
+
+        when(maquinaDao.encontrarMaquinaPorID(1))
+                .thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+                .thenReturn(List.of(s));
+
+        gestor.registrarVenta(1, 1, 2);
+
+        verify(stockDao).actualizarStock(s);
+        verify(historialDao).añadirHistorial(any(Historial.class));
+    }
+
+
+    @Test
+    void registrarVenta_productoNoExiste_lanzaExcepcion() {
+        Producto otro = new Producto(2, "Refresco");
+        Stock s = new Stock(m, otro, 10, 20);
+
+        when(maquinaDao.encontrarMaquinaPorID(1))
+                .thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+                .thenReturn(List.of(s));
+
+        assertThrows(NoSuchElementException.class,
+                () -> gestor.registrarVenta(1, 1, 2));
+
+        verify(stockDao, never()).actualizarStock(any());
+        verify(historialDao, never()).añadirHistorial(any());
+    }
+
 
 }

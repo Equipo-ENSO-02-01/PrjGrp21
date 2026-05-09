@@ -390,4 +390,134 @@ class  GestorTest {
         verify(historialDao).consultarHistorialStock(1, 1);
         verify(historialDao).consultarHistorialStock(1, 2);
     }
+
+    @Test
+    void detectarReposicion_todosNecesitanReposicion_devuelveTodos() {
+        Producto producto2 = new Producto(2, "Refresco");
+        Stock stock1 = new Stock(m, producto, 3, 10);
+        Stock stock2 = new Stock(m, producto2, 3, 10);
+
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock1, stock2));
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        when(h2.getUnidadesVendidas()).thenReturn(3);
+        when(h2.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 2)).thenReturn(List.of(h2));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertEquals(2, resultado.size());
+        assertTrue(resultado.contains(stock1));
+        assertTrue(resultado.contains(stock2));
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao).consultarHistorialStock(1, 1);
+        verify(historialDao).consultarHistorialStock(1, 2);
+    }
+
+
+
+
+    //CAJA BLANCA (IAGO)
+
+    //reponerMaquina
+
+    // IF: SI
+    @Test
+    void reponerMaquina_stockActualVacio_returnInmediato() {
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of()); //Como no tiene stock -> entra al return
+
+        gestor.reponerMaquina(1);
+
+        verify(stockDao, never()).actualizarStock(any());
+    }
+
+    // FOR: NO
+    @Test
+    void reponerMaquina_nadaNecesitaReposicion_FOR() {
+        Stock stock = new Stock(m, producto, 5, 10);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+                .thenReturn(List.of(stock))             // primera llamada: stockActual no vacío
+                .thenReturn(List.of());                 // segunda llamada (dentro de detectarReposicion): aReponer vacío
+
+        gestor.reponerMaquina(1);
+
+        verify(stockDao, never()).actualizarStock(any());
+    }
+
+    // FOR: SI, PRIMER IF: NO
+    @Test
+    void reponerMaquina_cantidadIgualACapacidadMaxima() {
+        Stock stock = new Stock(m, producto, 10, 10);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
+
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(10);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        gestor.reponerMaquina(1);
+
+        verify(stockDao, never()).actualizarStock(any());
+    }
+
+    @Test
+    void reponerMaquina_stockNoEstaEnLista() {
+        Stock stock = new Stock(m, producto, 3, 10);
+
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1))
+                .thenReturn(List.of(stock))     // primera llamada: para listarStockMaquina
+                .thenReturn(List.of(stock))     // segunda llamada: para detectarReposicion
+                .thenReturn(List.of());         //segunda llamada: contains devuelve false (forzarlo porque sino creo que es imposible)
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        gestor.reponerMaquina(1);
+
+        verify(stockDao, never()).actualizarStock(any());
+    }
+
+    @Test
+    void reponerMaquina_ambosIfTrue() {
+        Stock stock = new Stock(m, producto, 3, 10);
+
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stock));
+
+        when(h1.getUnidadesVendidas()).thenReturn(3);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));
+
+        gestor.reponerMaquina(1);
+
+        verify(stockDao).actualizarStock(stock);
+        assertEquals(10, stock.getCantidad());
+    }
+
+
+
 }

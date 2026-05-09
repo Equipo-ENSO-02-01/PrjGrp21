@@ -72,8 +72,8 @@
     "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
     "vue.rearranger.settings.migration": "true"
   }
-}]]></component>
-  <component name="RunManager" selected="JUnit.dao.impl in PrjGrp21">
+}</component>
+  <component name="RunManager" selected="JUnit.GestorTest">
     <configuration name="GestorIagoTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="PrjGrp21" />
       <extension name="coverage">
@@ -123,7 +123,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="GestorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="PrjGrp21" />
       <extension name="coverage">
         <pattern>
@@ -131,10 +131,11 @@
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
+      <option name="ALTERNATIVE_JRE_PATH" value="temurin-26" />
       <option name="PACKAGE_NAME" value="servicio" />
-      <option name="MAIN_CLASS_NAME" value="servicio.GestorIagoTest" />
-      <option name="METHOD_NAME" value="registrarMaquina_delegaExactamenteUnaVezAlDao" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="MAIN_CLASS_NAME" value="servicio.GestorTest" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -168,11 +169,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.GestorTest" />
         <item itemvalue="JUnit.dao.impl in PrjGrp21" />
         <item itemvalue="JUnit.GestorIagoTestCajaNegra" />
         <item itemvalue="JUnit.GestorIagoTest" />
         <item itemvalue="JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente" />
-        <item itemvalue="JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao" />
       </list>
     </recent_temporary>
   </component>

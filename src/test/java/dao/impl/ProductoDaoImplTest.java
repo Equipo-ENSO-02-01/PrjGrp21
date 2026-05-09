@@ -59,4 +59,46 @@ public class ProductoDaoImplTest {
         assertTrue(resultado.stream().anyMatch(p -> p.getId() == 2));
         assertTrue(resultado.stream().anyMatch(p -> p.getId() == 3));
     }
+    
+    @Test
+    void deberiaEliminarProductoSiExiste() {
+
+        Producto p1 = new Producto(1, "Agua");
+        Producto p2 = new Producto(2, "Refresco");
+
+        productoDao.registrarProducto(p1);
+        productoDao.registrarProducto(p2);
+
+        productoDao.eliminarProducto(1);
+
+        List<Producto> resultado = productoDao.listarProductos();
+
+        assertEquals(1, resultado.size());
+        assertEquals(2, resultado.get(0).getId());
+    }
+
+    @Test
+    void noDeberiaCambiarListaSiProductoNoExiste() {
+
+        Producto p1 = new Producto(1, "Agua");
+
+        productoDao.registrarProducto(p1);
+
+        productoDao.eliminarProducto(99);
+
+        List<Producto> resultado = productoDao.listarProductos();
+
+        assertEquals(1, resultado.size());
+        assertEquals(1, resultado.get(0).getId());
+    }
+
+    @Test
+    void noDeberiaFallarSiListaEstaVacia() {
+
+        productoDao.eliminarProducto(1);
+
+        List<Producto> resultado = productoDao.listarProductos();
+
+        assertTrue(resultado.isEmpty());
+    }
 }

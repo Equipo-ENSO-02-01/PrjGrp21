@@ -156,13 +156,13 @@ public class Gestor {
 
         List<Stock> resultado = new ArrayList<>();
         List<Stock> stocks = stockDao.listarStockMaquina(maquinaId);
-        
-        if (stocks.isEmpty()) return resultado;
-        
+                
         for (Stock s : stocks) {
-            if (necesitaReposicion(s)) {
-                resultado.add(s);
-            }
+	        	if (s.getCapacidadMaxima() > 0) {
+	            if (necesitaReposicion(s)) {
+	                resultado.add(s);
+	            }
+	        	}
         }
         return resultado;
     }
@@ -185,6 +185,16 @@ public class Gestor {
         			}
         		}
         }
+    }
+    
+  //---Historial---
+
+    public List<Historial> consultarHistorial() {
+        return historialDao.consultarHistorial();
+    }
+
+    public List<Historial> consultarHistorialMaquina(int maquinaId) {
+        return historialDao.consultarHistorialMaquina(maquinaId);
     }
    
 }

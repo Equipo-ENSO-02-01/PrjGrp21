@@ -32,4 +32,18 @@ public class HistorialDaoImpl implements HistorialDao {
         }
         return resultado;
     }
+    
+    public List<Historial> consultarHistorial() {
+        return lista;
+    }
+    
+    public List<Historial> consultarHistorialMaquina(int maquinaId) {
+        List<Historial> resultado = new ArrayList<>();
+        for (Historial h : lista) {
+            if (h.getMaquina().getId() == maquinaId) {
+                resultado.add(h);
+            }
+        }
+        return resultado;
+    }
 }

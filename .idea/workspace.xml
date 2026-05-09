@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ad2355a-65f4-4f8c-a91c-39f3e2249ef2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,27 +46,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.GestorIagoTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GestorIagoTestCajaNegra.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GestorTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.dao.impl in PrjGrp21.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;iago/caja__blanca&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.GestorIagoTest.executor": "Run",
+    "JUnit.GestorIagoTest.registrarMaquina_cajaNegraRegistraCorrectamente.executor": "Run",
+    "JUnit.GestorIagoTest.registrarMaquina_delegaExactamenteUnaVezAlDao.executor": "Run",
+    "JUnit.GestorIagoTestCajaNegra.executor": "Run",
+    "JUnit.dao.impl in PrjGrp21.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "tests-atenea",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/athen/Documents/ENSOPruebas/PrjGrp21",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
+    "vue.rearranger.settings.migration": "true"
   }
 }</component>
   <component name="RunManager" selected="JUnit.GestorTest">
@@ -177,8 +180,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.18034.62" />
-        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.18034.62" />
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
       </set>
     </attachedChunks>
   </component>
@@ -191,23 +193,8 @@
       <option name="presentableId" value="Default" />
       <updated>1777749539222</updated>
       <workItem from="1777749540200" duration="13604000" />
-      <workItem from="1777904631637" duration="5098000" />
-      <workItem from="1778054234776" duration="5055000" />
-      <workItem from="1778061301768" duration="1918000" />
-      <workItem from="1778069753757" duration="135000" />
-      <workItem from="1778083224466" duration="2439000" />
-      <workItem from="1778090530422" duration="3528000" />
-      <workItem from="1778152251884" duration="271000" />
-      <workItem from="1778152548027" duration="1958000" />
-      <workItem from="1778159944298" duration="1843000" />
-      <workItem from="1778179127046" duration="1380000" />
-      <workItem from="1778181421186" duration="921000" />
-      <workItem from="1778191681559" duration="2657000" />
-      <workItem from="1778230837974" duration="75000" />
-      <workItem from="1778231874753" duration="6676000" />
-      <workItem from="1778252971691" duration="1010000" />
-      <workItem from="1778277868587" duration="1359000" />
-      <workItem from="1778332609145" duration="500000" />
+      <workItem from="1777904631637" duration="4485000" />
+      <workItem from="1778012630509" duration="7000" />
     </task>
     <servers />
   </component>

@@ -294,8 +294,24 @@ class  GestorTest {
 	
 	     verify(maquinaDao).encontrarMaquinaPorID(999);
 	     verify(stockDao, never()).listarStockMaquina(anyInt());
-	 }
+	}
+    
+    @Test
+    void detectarReposicion_capacidadMaximaCero_noSeAnade() {
+        Stock stockMock = mock(Stock.class);
+        when(stockMock.getCapacidadMaxima()).thenReturn(0);
 
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(List.of(stockMock));
+
+        List<Stock> resultado = gestor.detectarReposicion(1);
+
+        assertTrue(resultado.isEmpty());
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(historialDao, never()).consultarHistorialStock(anyInt(), anyInt());
+    }
+    
     @Test
     void detectarReposicion_stockVacio_devuelveListaVacia() {
         when(maquinaDao.encontrarMaquinaPorID(1))
@@ -310,7 +326,7 @@ class  GestorTest {
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao, never()).consultarHistorialStock(anyInt(), anyInt());
     }
-
+    
     @Test
     void detectarReposicion_ningunProductoNecesitaReposicion_devuelveListaVacia() {
 	    Stock stock = new Stock(m, producto, 10, 20);
@@ -339,8 +355,8 @@ class  GestorTest {
     }
 
     @Test
-    void detectarReposicion_algunosNecesitanReposicion_devuelveListaParcial() {
-    	Producto producto2 = new Producto(2, "Refresco");
+    void detectarReposicion_NecesitanReposicion_devuelveListaNoVacia() {
+    		Producto producto2 = new Producto(2, "Refresco");
         Stock stockNecesita = new Stock(m, producto, 3, 10);
         Stock stockNoNecesita = new Stock(m, producto2, 10, 20);
 
@@ -410,7 +426,7 @@ class  GestorTest {
 
 
 
-//CAJA BLANCA (IAGO)
+    //CAJA BLANCA (IAGO)
 
     //reponerMaquina
 
@@ -432,7 +448,7 @@ class  GestorTest {
 
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
         when(stockDao.listarStockMaquina(1))
-                .thenReturn(List.of(stock))         // primera llamada: stockActual no vacío
+                .thenReturn(List.of(stock))             // primera llamada: stockActual no vacío
                 .thenReturn(List.of());                 // segunda llamada (dentro de detectarReposicion): aReponer vacío
 
         gestor.reponerMaquina(1);
@@ -473,7 +489,6 @@ class  GestorTest {
                 .thenReturn(List.of(stock))     // segunda llamada: para detectarReposicion
                 .thenReturn(List.of());         //segunda llamada: contains devuelve false (forzarlo porque sino creo que es imposible)
 
-//REVIDAR ETPMAS DI ESNECESARIO IDRNTIFX/
         when(h1.getUnidadesVendidas()).thenReturn(3);
         when(h1.getFecha()).thenReturn(hoy);
         when(historialDao.consultarHistorialStock(1, 1)).thenReturn(List.of(h1));

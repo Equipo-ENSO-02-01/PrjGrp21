@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2ad2355a-65f4-4f8c-a91c-39f3e2249ef2" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/servicio/GestorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -205,7 +206,8 @@
       <workItem from="1778230837974" duration="75000" />
       <workItem from="1778231874753" duration="6676000" />
       <workItem from="1778252971691" duration="1010000" />
-      <workItem from="1778277868587" duration="1056000" />
+      <workItem from="1778277868587" duration="1359000" />
+      <workItem from="1778332609145" duration="500000" />
     </task>
     <servers />
   </component>

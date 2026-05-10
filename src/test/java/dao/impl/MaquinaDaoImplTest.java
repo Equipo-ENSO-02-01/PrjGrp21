@@ -100,6 +100,23 @@ public class MaquinaDaoImplTest {
 
         assertTrue(resultado.isEmpty());
     }
+    
+    @Test
+    void deberiaEncontrarMaquinaPorIDSiExiste() {
+        maquinaDao.registrarMaquina(m);
 
+        java.util.Optional<Maquina> resultado = maquinaDao.encontrarMaquinaPorID(1);
 
+        assertTrue(resultado.isPresent());
+        assertEquals(1, resultado.get().getId());
+    }
+
+    @Test
+    void deberiaDevolverOptionalVacioSiMaquinaNoExiste() {
+        maquinaDao.registrarMaquina(m);
+
+        java.util.Optional<Maquina> resultado = maquinaDao.encontrarMaquinaPorID(99);
+
+        assertTrue(resultado.isEmpty());
+    }
 }

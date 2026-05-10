@@ -281,6 +281,166 @@ class  GestorTest {
         verify(historialDao).consultarHistorialStock(1, 2);
     }
     
+    //reponerMaquina
+
+    @Test
+    void testReponerMaquina_Exito_ConProductos() {
+        Stock stockAReponer = new Stock(m, producto, 5, 20);
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockAReponer);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+
+        Historial ventaMasiva = new Historial(m, producto, 10);
+        List<Historial> listaVentas = new ArrayList<>();
+        listaVentas.add(ventaMasiva);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(listaVentas);
+
+        gestor.reponerMaquina(1);
+
+        assertEquals(20, stockAReponer.getCantidad());
+        verify(stockDao).actualizarStock(stockAReponer);
+    }
+
+    @Test
+    void testReponerMaquina_Exito_SinProductos() {
+        Stock stockSuficiente = new Stock(m, producto, 15, 20);
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockSuficiente);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+        when(historialDao.consultarHistorialStock(1, 1)).thenReturn(new ArrayList<>());
+
+        gestor.reponerMaquina(1);
+
+        assertEquals(15, stockSuficiente.getCantidad());
+        verify(stockDao, never()).actualizarStock(any());
+    }
+
+    //registrarVenta
+    
+    @Test
+    void testRegistrarVenta_Exito() {
+        Stock stockMock = new Stock(m, producto, 10, 20); 
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockMock);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+
+        gestor.registrarVenta(1, 1, 4);
+
+        assertEquals(6, stockMock.getCantidad());
+        verify(stockDao).actualizarStock(stockMock);
+        verify(historialDao).añadirHistorial(any(Historial.class));
+    }
+
+    @Test
+    void testRegistrarVenta_MaquinaInexistente() {
+        when(maquinaDao.encontrarMaquinaPorID(999)).thenReturn(Optional.empty());
+
+        assertThrows(NoSuchElementException.class, () -> {
+            gestor.registrarVenta(999, 1, 4);
+        });
+
+        verify(stockDao, never()).actualizarStock(any());
+        verify(historialDao, never()).añadirHistorial(any());
+    }
+
+
+	@Test
+	void testRegistrarVenta_ProductoInexistente() {
+	    when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+	    when(stockDao.listarStockMaquina(1)).thenReturn(List.of());
+	
+	    assertThrows(NoSuchElementException.class, () -> {
+	           gestor.registrarVenta(1, 999, 4);
+	        });
+	    verify(maquinaDao).encontrarMaquinaPorID(1);
+	    verify(stockDao).listarStockMaquina(1);
+	    verify(historialDao, never()).añadirHistorial(any());
+	}
+	    
+	@Test
+	void testRegistrarVenta_CantidadLimiteCero() {
+	    assertThrows(IllegalArgumentException.class, () -> {
+	        gestor.registrarVenta(1, 1, 0);
+	    });
+	        
+	    verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
+    }
+
+    @Test
+    void testRegistrarVenta_CantidadNegativa() {
+    	assertThrows(IllegalArgumentException.class, () -> {
+            gestor.registrarVenta(1, 1, -1);
+        });
+        
+    	verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
+    }
+
+    @Test
+    void testRegistrarVenta_StockInsuficiente() {
+        Stock stockMock = new Stock(m, producto, 10, 20); 
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockMock);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+
+        assertThrows(IllegalStateException.class, () -> {
+            gestor.registrarVenta(1, 1, 11);
+        });
+
+        verify(maquinaDao).encontrarMaquinaPorID(anyInt());
+    }
+
+    @Test
+    void testRegistrarVenta_CantidadLimiteSuperior() {
+        Stock stockMock = new Stock(m, producto, 999999999, 999999999); 
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockMock);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+
+        gestor.registrarVenta(1, 1, 999999999);
+
+        assertEquals(0, stockMock.getCantidad());
+        verify(stockDao).actualizarStock(stockMock);
+        verify(historialDao).añadirHistorial(any(Historial.class));
+    }
+
+    @Test
+    void testRegistrarVenta_CantidadLimiteSuperiorExcedido() {
+        Stock stockMock = new Stock(m, producto, 999999999, 999999999); 
+        List<Stock> listaStock = new ArrayList<>();
+        listaStock.add(stockMock);
+
+        when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+        when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            gestor.registrarVenta(1, 1, 1000000000);
+        });
+
+        verify(maquinaDao).encontrarMaquinaPorID(1);
+        verify(stockDao).listarStockMaquina(1);
+        verify(stockDao, never()).actualizarStock(any());
+        verify(historialDao, never()).añadirHistorial(any());
+    }
+    
+    @Test
+	void registrarStock_seAnadeCorrectamente() {
+	    Stock stock = new Stock(m, producto, 5, 10);
+
+	    gestor.registrarStock(stock);
+
+	    verify(stockDao).nuevoStock(stock);
+	}
+    
     //CAJA BLANCA
     
     //detectarReposicion
@@ -422,8 +582,6 @@ class  GestorTest {
         verify(historialDao).consultarHistorialStock(1, 1);
         verify(historialDao).consultarHistorialStock(1, 2);
     }
-
-
 
 
     //CAJA BLANCA (IAGO)
@@ -597,6 +755,4 @@ class  GestorTest {
         verify(stockDao, never()).actualizarStock(any());
         verify(historialDao, never()).añadirHistorial(any());
     }
-
-
 }

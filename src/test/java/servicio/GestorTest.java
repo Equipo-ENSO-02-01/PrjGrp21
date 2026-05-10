@@ -583,6 +583,83 @@ class  GestorTest {
         verify(historialDao).consultarHistorialStock(1, 2);
     }
 
+    // CAJA BLANCA
+    
+    @Test
+    void calcularConsumoDiario_historialVacio_devuelveCero() {
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of());
+
+        assertEquals(LocalDate.MAX, gestor.fechaLimiteReposicion(
+            new Stock(m, producto, 5, 10)));
+
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void calcularConsumoDiario_ceroUnidades_devuelveCero() {
+        Historial h1 = mock(Historial.class);
+        when(h1.getUnidadesVendidas()).thenReturn(0);
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1));
+
+        assertEquals(LocalDate.MAX, gestor.fechaLimiteReposicion(
+            new Stock(m, producto, 5, 10)));
+
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void calcularConsumoDiario_listaNoVaciaForNoEjecuta() {
+        Stock stock = new Stock(m, producto, 5, 10);
+        
+        List<Historial> listaMock = mock(List.class);
+        when(listaMock.isEmpty()).thenReturn(false);
+        when(listaMock.iterator()).thenReturn(Collections.emptyIterator());
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(listaMock);
+
+        assertEquals(LocalDate.MAX, gestor.fechaLimiteReposicion(stock));
+
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void calcularConsumoDiario_unDia_devuelveTotal() {
+        Stock stock = new Stock(m, producto, 5, 10);
+        Historial h1 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(5);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1));
+
+        assertEquals(hoy, gestor.fechaLimiteReposicion(stock));
+
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
+    @Test
+    void calcularConsumoDiario_variosDias_devuelvePromedio() {
+        Stock stock = new Stock(m, producto, 10, 20);
+        Historial h1 = mock(Historial.class);
+        Historial h2 = mock(Historial.class);
+        LocalDate hoy = LocalDate.now();
+
+        when(h1.getUnidadesVendidas()).thenReturn(4);
+        when(h1.getFecha()).thenReturn(hoy);
+        when(h2.getUnidadesVendidas()).thenReturn(6);
+        when(h2.getFecha()).thenReturn(hoy.minusDays(1));
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of(h1, h2));
+
+        assertEquals(hoy.plusDays(1), gestor.fechaLimiteReposicion(stock));
+
+        verify(historialDao).consultarHistorialStock(1, 1);
+    }
+
 
     //CAJA BLANCA (IAGO)
 

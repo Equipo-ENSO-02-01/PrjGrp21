@@ -70,4 +70,67 @@ class StockTest {
 
         assertEquals(7, stock.getCantidad());
     }
+    
+    @Test
+    void testVender_CantidadLimiteNegativo() {
+        Stock stock = new Stock(m1, p1, 10, 20);
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            stock.vender(-1);
+        });
+    }
+
+    @Test
+    void testVender_CantidadLimiteCero() {
+        Stock stock = new Stock(m1, p1, 10, 20);
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            stock.vender(0);
+        });
+    }
+
+    @Test
+    void testVender_CantidadLimiteMinimoValido() {
+        Stock stock = new Stock(m1, p1, 10, 20);
+        
+        stock.vender(1);
+        
+        assertEquals(9, stock.getCantidad());
+    }
+
+    @Test
+    void testVender_CantidadLimiteStockDisponible() {
+        Stock stock = new Stock(m1, p1, 10, 20);
+        
+        stock.vender(10);
+        
+        assertEquals(0, stock.getCantidad());
+    }
+
+    @Test
+    void testVender_CantidadLimiteStockExcedido() {
+        Stock stock = new Stock(m1, p1, 10, 20);
+        
+        assertThrows(IllegalStateException.class, () -> {
+            stock.vender(11);
+        });
+    }
+
+    @Test
+    void testVender_CantidadLimiteSuperior() {
+        Stock stock = new Stock(m1, p1, 999999999, 999999999);
+        
+        stock.vender(999999999);
+        
+        assertEquals(0, stock.getCantidad());
+    }
+
+    @Test
+    void testVender_CantidadLimiteSuperiorExcedido() {
+        Stock stock = new Stock(m1, p1, 999999999, 999999999);
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            stock.vender(1000000000);
+        });
+    }
 }

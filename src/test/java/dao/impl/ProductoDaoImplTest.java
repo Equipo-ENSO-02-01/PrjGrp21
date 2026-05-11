@@ -2,8 +2,6 @@ package dao.impl;
 
 import dao.MaquinaDao;
 
-
-
 import dao.ProductoDao;
 import modelo.Maquina;
 import modelo.Producto;

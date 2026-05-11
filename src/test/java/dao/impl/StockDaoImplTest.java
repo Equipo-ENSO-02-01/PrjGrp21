@@ -77,9 +77,7 @@ class StockDaoImplTest {
     void deberiaLanzarExcepcionSiStockNoExisteAlActualizar() {
     	Stock stockInexistente = new Stock(m1, p, 5, 10);
 
-    	assertThrows(NoSuchElementException.class, () -> {
-    	     dao.actualizarStock(stockInexistente);
-    	});
+    	assertThrows(NoSuchElementException.class, () -> dao.actualizarStock(stockInexistente));
 
     }
 
@@ -89,9 +87,7 @@ class StockDaoImplTest {
     	        
     	Stock stockDiferenteMaquina = new Stock(m2, p, 8, 10);
     	        
-        assertThrows(NoSuchElementException.class, () -> {
-            dao.actualizarStock(stockDiferenteMaquina);
-        });
+        assertThrows(NoSuchElementException.class, () -> dao.actualizarStock(stockDiferenteMaquina));
     }
 
     @Test
@@ -101,9 +97,7 @@ class StockDaoImplTest {
         Producto p2 = new Producto(2, "Refresco");
         Stock stockDiferenteProducto = new Stock(m1, p2, 8, 10);
         
-        assertThrows(NoSuchElementException.class, () -> {
-            dao.actualizarStock(stockDiferenteProducto);
-        });
+        assertThrows(NoSuchElementException.class, () -> dao.actualizarStock(stockDiferenteProducto));
     }
 
 	@Test

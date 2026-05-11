@@ -45,7 +45,7 @@ class  GestorTest {
     }
     
     //CAJA NEGRA
-
+    //obtenerInventario
     @Test
     void deberiaDevolverInventarioSiMaquinaExiste() {
 
@@ -92,7 +92,7 @@ class  GestorTest {
         verify(stockDao, never()).listarStockMaquina(anyInt());
     }
     
-  //fechaLimiteReposicion
+    //fechaLimiteReposicion
     @Test
     void sinHistorial_devuelveLocalDateMax() {
         Stock stock = new Stock(m, producto, 5, 10);

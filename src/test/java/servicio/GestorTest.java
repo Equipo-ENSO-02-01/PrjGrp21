@@ -371,13 +371,13 @@ class  GestorTest {
         Maquina m = maquinaDao.encontrarMaquinaPorID(999).orElse(null);
     		
         try {
-    		    gestor.registrarVenta(999, 1, 4);
-    		    fail("Debería lanzar NoSuchElementException");
-    		} catch (NoSuchElementException e) {
-    		    assertNotNull(e);
-    		}
-        
-    		assertNull(m);
+            gestor.registrarVenta(999, 1, 4);
+            fail("Debería lanzar NoSuchElementException");
+        } catch (NoSuchElementException e) {
+            assertNotNull(e);
+        }
+    
+        assertNull(m);
 
         verify(stockDao, never()).actualizarStock(any());
         verify(historialDao, never()).añadirHistorial(any());

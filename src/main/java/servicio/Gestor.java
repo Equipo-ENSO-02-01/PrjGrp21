@@ -61,9 +61,9 @@ public class Gestor {
      */
     public void registrarVenta(int maquinaId, int productoId, int cantidad) {
         if (cantidad < 0)
-        		throw new IllegalArgumentException("La cantidad no puede ser menor que 0");
+        		throw new IllegalArgumentException();
         if (cantidad == 0)
-    			throw new IllegalArgumentException("La cantidad no puede ser igual a 0");
+    			throw new IllegalArgumentException();
     		maquinaDao.encontrarMaquinaPorID(maquinaId).orElseThrow(NoSuchElementException::new);   //Si no existe la máquina, lanza NoSuchElementException
         List<Stock> stocks = stockDao.listarStockMaquina(maquinaId);
         for (Stock s : stocks) {

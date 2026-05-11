@@ -133,4 +133,31 @@ class StockTest {
             stock.vender(1000000000);
         });
     }
+    
+    @Test
+    void testReponer_StockParcial_AumentaHastaCapacidadMaxima() {
+        Stock stock = new Stock(m1, p1, 5, 20);
+        
+        stock.reponer();
+        
+        assertEquals(20, stock.getCantidad());
+    }
+
+    @Test
+    void testReponer_StockVacio_AumentaHastaCapacidadMaxima() {
+        Stock stock = new Stock(m1, p1, 0, 20);
+        
+        stock.reponer();
+        
+        assertEquals(20, stock.getCantidad());
+    }
+
+    @Test
+    void testReponer_StockLleno_SeMantieneEnCapacidadMaxima() {
+        Stock stock = new Stock(m1, p1, 20, 20);
+        
+        stock.reponer();
+        
+        assertEquals(20, stock.getCantidad());
+    }
 }

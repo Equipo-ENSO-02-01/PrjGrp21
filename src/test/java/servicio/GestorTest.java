@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -210,9 +211,13 @@ class  GestorTest {
         when(maquinaDao.encontrarMaquinaPorID(999))
             .thenReturn(Optional.empty());
 
-        assertThrows(NoSuchElementException.class,
-            () -> gestor.detectarReposicion(999));
-
+        try {
+            gestor.detectarReposicion(999);
+            fail("Debería lanzar NoSuchElementException");
+        } catch (NoSuchElementException e) {
+            assertNotNull(e);
+        }
+        
         verify(maquinaDao).encontrarMaquinaPorID(999);
         verify(stockDao, never()).listarStockMaquina(anyInt());
     }
@@ -275,10 +280,30 @@ class  GestorTest {
         assertEquals(1, resultado.size());
         assertTrue(resultado.contains(stockNecesita));
         assertFalse(resultado.contains(stockNoNecesita));
+        assertNotSame(stockNecesita, stockNoNecesita);
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao).consultarHistorialStock(1, 1);
         verify(historialDao).consultarHistorialStock(1, 2);
+    }
+    
+    @Test
+    void detectarReposicion_timeout() {
+
+        Stock stock = new Stock(m, producto, 10, 20);
+
+        when(maquinaDao.encontrarMaquinaPorID(1))
+            .thenReturn(Optional.of(m));
+
+        when(stockDao.listarStockMaquina(1))
+            .thenReturn(List.of(stock));
+
+        when(historialDao.consultarHistorialStock(1, 1))
+            .thenReturn(List.of());
+
+        assertTimeout(Duration.ofMillis(100), () -> {
+            gestor.detectarReposicion(1);
+        });
     }
     
     //reponerMaquina
@@ -300,6 +325,7 @@ class  GestorTest {
         gestor.reponerMaquina(1);
 
         assertEquals(20, stockAReponer.getCantidad());
+        assertNotEquals(5, stockAReponer.getCantidad());
         verify(stockDao).actualizarStock(stockAReponer);
     }
 
@@ -339,11 +365,19 @@ class  GestorTest {
 
     @Test
     void testRegistrarVenta_MaquinaInexistente() {
-        when(maquinaDao.encontrarMaquinaPorID(999)).thenReturn(Optional.empty());
+        when(maquinaDao.encontrarMaquinaPorID(999))
+        .thenReturn(Optional.empty());
 
-        assertThrows(NoSuchElementException.class, () -> {
-            gestor.registrarVenta(999, 1, 4);
-        });
+        Maquina m = maquinaDao.encontrarMaquinaPorID(999).orElse(null);
+    		
+        try {
+    		    gestor.registrarVenta(999, 1, 4);
+    		    fail("Debería lanzar NoSuchElementException");
+    		} catch (NoSuchElementException e) {
+    		    assertNotNull(e);
+    		}
+        
+    		assertNull(m);
 
         verify(stockDao, never()).actualizarStock(any());
         verify(historialDao, never()).añadirHistorial(any());
@@ -352,12 +386,13 @@ class  GestorTest {
 
 	@Test
 	void testRegistrarVenta_ProductoInexistente() {
-	    when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
+		Producto p = null;
+		
+		when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
 	    when(stockDao.listarStockMaquina(1)).thenReturn(List.of());
-	
-	    assertThrows(NoSuchElementException.class, () -> {
-	           gestor.registrarVenta(1, 999, 4);
-	        });
+	    
+	    assertThrows(NoSuchElementException.class, () -> gestor.registrarVenta(1, 999, 4));
+		assertNull(p);
 	    verify(maquinaDao).encontrarMaquinaPorID(1);
 	    verify(stockDao).listarStockMaquina(1);
 	    verify(historialDao, never()).añadirHistorial(any());
@@ -365,18 +400,14 @@ class  GestorTest {
 	    
 	@Test
 	void testRegistrarVenta_CantidadLimiteCero() {
-	    assertThrows(IllegalArgumentException.class, () -> {
-	        gestor.registrarVenta(1, 1, 0);
-	    });
+	    assertThrows(IllegalArgumentException.class, () -> gestor.registrarVenta(1, 1, 0));
 	        
 	    verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
     }
 
     @Test
     void testRegistrarVenta_CantidadNegativa() {
-    	assertThrows(IllegalArgumentException.class, () -> {
-            gestor.registrarVenta(1, 1, -1);
-        });
+    	assertThrows(IllegalArgumentException.class, () -> gestor.registrarVenta(1, 1, -1));
         
     	verify(maquinaDao, never()).encontrarMaquinaPorID(anyInt());
     }
@@ -390,10 +421,9 @@ class  GestorTest {
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
         when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
 
-        assertThrows(IllegalStateException.class, () -> {
-            gestor.registrarVenta(1, 1, 11);
-        });
-
+        assertThrows(IllegalStateException.class, () -> gestor.registrarVenta(1, 1, 11));
+        assertNotEquals(9, stockMock.getCantidad());
+        
         verify(maquinaDao).encontrarMaquinaPorID(anyInt());
     }
 
@@ -422,14 +452,28 @@ class  GestorTest {
         when(maquinaDao.encontrarMaquinaPorID(1)).thenReturn(Optional.of(m));
         when(stockDao.listarStockMaquina(1)).thenReturn(listaStock);
 
-        assertThrows(IllegalArgumentException.class, () -> {
-            gestor.registrarVenta(1, 1, 1000000000);
-        });
+        assertThrows(IllegalArgumentException.class, () -> gestor.registrarVenta(1, 1, 1000000000));
 
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(stockDao, never()).actualizarStock(any());
         verify(historialDao, never()).añadirHistorial(any());
+    }
+    
+    @Test
+    void registrarVenta_timeoutPreemptively() {
+
+        Stock stock = new Stock(m, producto, 10, 20);
+
+        when(maquinaDao.encontrarMaquinaPorID(1))
+            .thenReturn(Optional.of(m));
+
+        when(stockDao.listarStockMaquina(1))
+            .thenReturn(List.of(stock));
+
+        assertTimeoutPreemptively(Duration.ofMillis(100), () -> {
+            gestor.registrarVenta(1, 1, 2);
+        });
     }
     
     @Test
@@ -542,9 +586,13 @@ class  GestorTest {
 
         List<Stock> resultado = gestor.detectarReposicion(1);
 
-        assertEquals(1, resultado.size());
-        assertTrue(resultado.contains(stockNecesita));
-        assertFalse(resultado.contains(stockNoNecesita));
+        assertAll(
+        		() -> assertEquals(1, resultado.size()),
+        		() -> assertTrue(resultado.contains(stockNecesita)),
+        		() -> assertFalse(resultado.contains(stockNoNecesita)),
+        		() -> assertNotSame(stockNecesita, stockNoNecesita)
+        	);
+        
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao).consultarHistorialStock(1, 1);
@@ -574,9 +622,12 @@ class  GestorTest {
 
         List<Stock> resultado = gestor.detectarReposicion(1);
 
-        assertEquals(2, resultado.size());
-        assertTrue(resultado.contains(stock1));
-        assertTrue(resultado.contains(stock2));
+        assertAll(
+        		() -> assertEquals(2, resultado.size()),
+        		() -> assertTrue(resultado.contains(stock1)),
+        		() -> assertTrue(resultado.contains(stock2)),
+        		() -> assertNotSame(stock1, stock2)
+        	);
         verify(maquinaDao).encontrarMaquinaPorID(1);
         verify(stockDao).listarStockMaquina(1);
         verify(historialDao).consultarHistorialStock(1, 1);
@@ -811,6 +862,7 @@ class  GestorTest {
 
         gestor.registrarVenta(1, 1, 2);
 
+        assertNotEquals(10, s.getCantidad());
         verify(stockDao).actualizarStock(s);
         verify(historialDao).añadirHistorial(any(Historial.class));
     }

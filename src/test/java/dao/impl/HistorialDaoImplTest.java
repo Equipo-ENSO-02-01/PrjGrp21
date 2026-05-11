@@ -23,6 +23,7 @@ class HistorialDaoImplTest {
 	    producto = new Producto(1, "Agua");
 	}
 	
+	//ConsultarHistorial
 	@Test
 	void consultarHistorial_devuelveTodosLosRegistros() {
 	    Historial h1 = new Historial(maquina, producto, 3);
@@ -36,8 +37,13 @@ class HistorialDaoImplTest {
 	    assertEquals(2, resultado.size());
 	    assertTrue(resultado.contains(h1));
 	    assertTrue(resultado.contains(h2));
+	    assertAll(
+	    	    () -> assertSame(h1, resultado.get(0)),
+	    	    () -> assertSame(h2, resultado.get(1))
+	    	);
 	}
 	
+	//ConsultarHistorialMaquina
 	@Test
 	void consultarHistorialMaquina_conRegistros() {
 	    Historial h1 = new Historial(maquina, producto, 3);
@@ -48,9 +54,12 @@ class HistorialDaoImplTest {
 	
 	    List<Historial> resultado = historialDao.consultarHistorialMaquina(1);
 	
-	    assertEquals(1, resultado.size());
-	    assertTrue(resultado.contains(h1));
-	    assertFalse(resultado.contains(h2));
+	    assertAll(
+	    		() -> assertEquals(1, resultado.size()),
+	    		() -> assertTrue(resultado.contains(h1)),
+	    		() -> assertSame(h1, resultado.get(0)),
+	    		() -> assertFalse(resultado.contains(h2))
+	    );
 	}
 	
 	@Test
@@ -58,4 +67,59 @@ class HistorialDaoImplTest {
 	    List<Historial> resultado = historialDao.consultarHistorialMaquina(999);
 	    assertTrue(resultado.isEmpty());
 	}
+	
+	//ConsultarStock
+    @Test
+    void consultarHistorialStock_listaVacia_retornaListaVacia() {
+        List<Historial> resultado = historialDao.consultarHistorialStock(1, 10);
+
+        assertNotNull(resultado);
+        assertTrue(resultado.isEmpty());
+    }
+
+    @Test
+    void consultarHistorialStock_ambasCoincidencias_retornaHistorial() {
+        Historial h = new Historial(maquina, producto, 10);
+        historialDao.añadirHistorial(h);
+
+        List<Historial> resultado = historialDao.consultarHistorialStock(1, 1);
+
+        assertEquals(1, resultado.size());
+        assertSame(h, resultado.get(0));
+    }
+    
+ 
+    @Test
+    void consultarHistorialStock_maquinaCoincideProductoEnOtroHistorial_retornaVacio() {
+        Historial h1 = new Historial(maquina, producto, 20);
+        Historial h2 = new Historial(maquina2, producto, 12);
+        
+        historialDao.añadirHistorial(h1);
+        historialDao.añadirHistorial(h2);
+
+        List<Historial> resultado = historialDao.consultarHistorialStock(1, 2);
+
+        assertTrue(resultado.isEmpty());
+    }
+    
+    @Test
+    void consultarHistorialStock_multiplesCoincidencias_retornaTodas() {
+        Historial h1 = new Historial(maquina, producto, 10);
+        Historial h2 = new Historial(maquina, producto, 20);
+
+        historialDao.añadirHistorial(h1);
+        historialDao.añadirHistorial(h2);
+
+        List<Historial> resultado = historialDao.consultarHistorialStock(1, 1);
+
+        assertEquals(2, resultado.size());
+        assertTrue(resultado.containsAll(List.of(h1, h2)));
+    }
+
+    @Test
+    void consultarHistorialStock_resultadoNuncaEsNull() {
+        List<Historial> resultado = historialDao.consultarHistorialStock(1, 10);
+
+        assertNotNull(resultado);
+    }
 }
